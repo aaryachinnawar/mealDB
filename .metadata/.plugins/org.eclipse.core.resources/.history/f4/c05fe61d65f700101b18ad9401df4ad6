@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe App</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Arrabiata Recipe</h1>
+    <button onclick="getRecipe()">Give Recipe</button>
+
+    <h2>Steps:</h2>
+    <ol id="steps"></ol>
+
+    <script>
+        function getRecipe() {
+            fetch("http://localhost:8080/api/recipe")
+                .then(response => response.json())
+                .then(data => {
+                    const instructions =
+                        data.meals[0].strInstructions;
+
+                    const stepsArray = instructions.split(".");
+
+                    const stepsList =
+                        document.getElementById("steps");
+                    stepsList.innerHTML = "";
+
+                    stepsArray.forEach(step => {
+                        if (step.trim() !== "") {
+                            const li = document.createElement("li");
+                            li.textContent = step.trim();
+                            stepsList.appendChild(li);
+                        }
+                    });
+                })
+                .catch(error => {
+                    alert("Error fetching recipe");
+                    console.error(error);
+                });
+        }
+    </script>
+
+</body>
+</html>
